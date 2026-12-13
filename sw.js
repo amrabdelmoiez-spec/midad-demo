@@ -1,5 +1,5 @@
 // Midad demo service worker: app shell + offline downloads
-const SHELL='midad-shell-v1';
+const SHELL='midad-shell-v2';
 const FILES=['./','index.html','style.css','js/data.js','js/i18n.js','js/app.js','js/student.js','js/admin.js','img/mark.png','img/icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('midad-shell')&&k!==SHELL).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
